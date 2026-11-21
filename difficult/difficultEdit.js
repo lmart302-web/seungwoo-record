@@ -1,8 +1,7 @@
 console.log("difficultEdit.js 실행됨");
 
-
 import { app } from "../js/firebase.js";
-
+import { checkAdmin } from "../js/auth.js";
 
 
 import {
@@ -205,112 +204,44 @@ async function loadRecord() {
 
 
 
-loadRecord();
+checkAdmin(() => {
 
+    loadRecord();
 
+    const updateButton =
+        document.getElementById("updateButton");
 
+    updateButton.addEventListener("click", async function () {
 
+        const date =
+            document.getElementById("recordDate").value;
 
+        const content =
+            document.getElementById("content").value.trim();
 
-
-
-
-const updateButton =
-
-    document.getElementById("updateButton");
-
-
-
-
-
-
-updateButton.addEventListener("click", async function () {
-
-
-
-
-
-    const date =
-
-        document.getElementById("recordDate").value;
-
-
-
-
-
-    const content =
-
-        document.getElementById("content").value.trim();
-
-
-
-
-
-
-
-    if (!date) {
-
-
-        alert("날짜를 선택하세요.");
-
-        return;
-
-    }
-
-
-
-
-
-
-
-    if (!content) {
-
-
-        alert("내용을 입력하세요.");
-
-        return;
-
-    }
-
-
-
-
-
-
-
-    await updateDoc(
-
-        doc(db, "difficultBehaviors", id),
-
-        {
-
-
-            date: date,
-
-
-            level: selectedLevel,
-
-
-            content: content
-
-
+        if (!date) {
+            alert("날짜를 선택하세요.");
+            return;
         }
 
+        if (!content) {
+            alert("내용을 입력하세요.");
+            return;
+        }
 
-    );
+        await updateDoc(
+            doc(db, "difficultBehaviors", id),
+            {
+                date: date,
+                level: selectedLevel,
+                content: content
+            }
+        );
 
+        alert("수정되었습니다.");
 
+        location.href = "difficult.html";
 
-
-
-
-
-    alert("수정되었습니다.");
-
-
-
-    location.href = "difficult.html";
-
-
+    });
 
 });

@@ -1,3 +1,6 @@
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
 import { app } from "./firebase.js";
 
 import {
@@ -181,4 +184,13 @@ saveButton.addEventListener("click", async function () {
         location.href = "calendar.html";
     }
 
+});
+
+onAuthStateChanged(auth, (user) => {
+    const ADMIN_UID = "btOhpjA4qRaUmQBFiWWU3LImi903";
+
+    if (!user || user.uid !== ADMIN_UID) {
+        alert("관리자 로그인이 필요합니다.");
+        location.href = "./index.html";
+    }
 });

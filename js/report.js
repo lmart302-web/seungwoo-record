@@ -57,7 +57,7 @@ function parseDate(dateStr) {
 async function loadRecords() {
     try {
         const snapshot = await getDocs(
-            collection(db, "records")
+             
         );
 
         records = [];

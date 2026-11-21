@@ -25,7 +25,7 @@
 <div class="title-area">
 
 <h1>
-<a href="behavior.html" class="rainbow-link">🌱</a>
+<a href="#" id="adminLoginBtn" class="rainbow-link">🌱</a>
 승우의 하루 기록
 </h1>
 
@@ -71,7 +71,22 @@
 
 </div>
 
+<div id="adminLoginModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:25px; border-radius:15px; width:85%; max-width:320px;">
+        <h3>🔐 관리자 로그인</h3>
+        <input type="email" id="adminEmail" value="region007@naver.com" readonly style="width:100%; padding:12px; box-sizing:border-box; margin-bottom:10px;">
+        <input type="password" id="adminPassword" placeholder="비밀번호 입력" style="width:100%; padding:12px; box-sizing:border-box;">
+        <button id="adminLoginSubmit" style="width:100%; padding:12px; margin-top:12px;">로그인</button>
+        <button id="adminLoginClose" style="width:100%; padding:10px; margin-top:5px;">닫기</button>
+        <p id="adminLoginError" style="color:red;"></p>
+    </div>
+</div>
 
+<script type="module" src="./js/login.js"></script>
+<script type="module" src="./js/visitorLog.js"></script>
+
+</body>
+</html>
 </body>
 
 </html>

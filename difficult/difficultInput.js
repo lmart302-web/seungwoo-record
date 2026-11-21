@@ -1,8 +1,7 @@
 console.log("difficultInput.js 실행됨");
 
-
 import { app } from "../js/firebase.js";
-
+import { checkAdmin } from "../js/auth.js";
 
 
 import {
@@ -84,6 +83,8 @@ document.getElementById("saveButton");
 
 
 
+
+checkAdmin(() => {
 
 saveButton.addEventListener("click", async function(){
 
@@ -170,8 +171,8 @@ saveButton.addEventListener("click", async function(){
 
 
 
-    location.href="difficult.html";
+        location.href="difficult.html";
 
-
+});
 
 });

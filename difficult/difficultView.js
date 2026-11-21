@@ -1,8 +1,7 @@
 console.log("difficultView.js 실행됨");
 
-
 import { app } from "../js/firebase.js";
-
+import { checkAdmin } from "../js/auth.js";
 
 
 import {
@@ -150,4 +149,6 @@ else {
 
 
 
-loadRecord();
+checkAdmin(() => {
+    loadRecord();
+});

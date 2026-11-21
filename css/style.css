@@ -78,10 +78,11 @@ nav a.active {
     font-size: 16px;
 }
 
-/* PC에서는 링크 클릭 불가 */
+/* PC와 모바일 모두 링크 클릭 가능 */
 .rainbow-link {
     text-decoration: none;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .profile-photo-link {

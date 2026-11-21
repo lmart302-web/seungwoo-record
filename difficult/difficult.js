@@ -1,31 +1,7 @@
 console.log("difficult.js 실행됨");
 
-const auth =
-sessionStorage.getItem("difficultAuth");
-
-
-if(auth !== "true"){
-
-    const password =
-    prompt("비밀번호를 입력하세요");
-
-
-    if(password === "1002"){
-
-        sessionStorage.setItem(
-            "difficultAuth",
-            "true"
-        );
-
-    }else{
-
-        location.href="../index.html";
-
-    }
-
-}
-
 import { app } from "../js/firebase.js";
+import { checkAdmin } from "../js/auth.js";
 
 import {
     getFirestore,
@@ -304,4 +280,6 @@ nextBtn.addEventListener("click", function () {
 
 });
 
-loadDifficultRecords();
+checkAdmin(() => {
+    loadDifficultRecords();
+});
