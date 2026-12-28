@@ -11,6 +11,37 @@
 
     <link rel="stylesheet" href="./css/style.css">
 
+    <style>
+        .body-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+        #stepsSummary { border-left: 1px dashed #ddd; padding: 16px 0 16px 10px; text-align: center; }
+        .steps-avg strong { display: block; font-size: 1.4rem; color: #2f6f4e; }
+        .steps-avg, .steps-best { font-size: 0.8rem; color: #6c757d; }
+        .steps-week { display: grid; grid-template-columns: 2.2em 1fr; gap: 6px; align-items: center; margin: 12px 0; font-size: 0.75rem; text-align: left; }
+        .steps-track { background: #eef3ef; border-radius: 6px; }
+        .steps-bar { height: 10px; border-radius: 6px; background: #6fbf8b; }
+        .steps-value { grid-column: 2; margin-top: -4px; }
+        /* 반쪽 폭에 맞춘 체중 그래프 */
+        .body-split .vertical-weight-spectrum { margin: 6px 0 0; padding-left: 4px; padding-right: 4px; }
+        .body-split .spectrum-amplitude { left: calc(50% - 82px); width: 40px; }
+        .body-split .amplitude-label { width: 40px; }
+        .body-split { padding-bottom: 8px; }
+        /* 땀 분수 */
+        .fountain { position: relative; height: 104px; overflow: hidden; }
+        .walker { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 2.2rem; line-height: 1; }
+        .sweat { position: absolute; left: calc(50% - 4px); bottom: 26px; width: 8px; height: 8px; background: #4fb3f6; border-radius: 0 50% 50% 50%; rotate: 45deg; translate: calc(var(--x) / 2) calc(var(--h) * -1); animation: spurt 1.4s linear infinite; }
+        @keyframes spurt {
+            0% { translate: 0 0; animation-timing-function: ease-out; }
+            50% { translate: calc(var(--x) / 2) calc(var(--h) * -1); animation-timing-function: ease-in; }
+            100% { translate: var(--x) 0; opacity: 0.2; }
+        }
+        @media (prefers-reduced-motion: reduce) { .sweat { animation: none; } }
+        /* 좌우 높이 맞추기 */
+        #weightSummary, .body-split .vertical-weight-spectrum { display: flex; flex-direction: column; }
+        .body-split .vertical-weight-spectrum, .body-split .vertical-spectrum-area { flex: 1; }
+        .body-split .vertical-spectrum-area { height: auto; min-height: 270px; }
+        #stepsSummary { padding-top: 6px; padding-bottom: 0; }
+    </style>
+
 </head>
 
 <body>
@@ -49,11 +80,14 @@
 
         <div class="report-title">
 
-            <h2>⚖️ 체중 변화</h2>
+            <h2>⚖️ 체중 · 👟 걸음</h2>
 
         </div>
 
-        <p id="weightSummary">-</p>
+        <div class="body-split">
+            <div id="weightSummary">-</div>
+            <div id="stepsSummary">-</div>
+        </div>
 
     </div>
 

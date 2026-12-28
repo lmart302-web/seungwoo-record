@@ -572,6 +572,9 @@ function drawReport() {
     }
 
 
+    drawSteps(monthRecords, year, month);
+
+
     // ==========================================
     // 행동 기록
     // ==========================================
@@ -1061,6 +1064,77 @@ function drawReport() {
 
 
 // ==========================================
+// 걸음수 리포트 (주별 평균)
+// ==========================================
+
+function drawSteps(monthRecords, year, month) {
+
+    const el = document.getElementById("stepsSummary");
+
+    if (!el) return;
+
+    const list = monthRecords.filter(function (r) {
+        return Number(r.steps) > 0;
+    });
+
+    if (!list.length) {
+        el.innerText = "걸음 기록 없음";
+        return;
+    }
+
+    const average = function (values) {
+        return Math.round(
+            values.reduce(function (a, b) { return a + b; }, 0) / values.length
+        );
+    };
+
+    // 월요일 시작 기준 주차 (1일이 주말이면 다음 주가 1주)
+    const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
+    const weeks = [];
+
+    list.forEach(function (r) {
+        let i = Math.floor((parseDate(r.date).getDate() - 1 + firstDay) / 7);
+        if (firstDay >= 5) i = Math.max(0, i - 1);
+        (weeks[i] = weeks[i] || []).push(Number(r.steps));
+    });
+
+    const weekAverages = weeks.map(average);
+    const top = Math.max(...weekAverages.filter(Boolean));
+
+    const rows = weekAverages.map(function (value, i) {
+        return `
+            <div class="steps-week">
+                <span>${i + 1}주</span>
+                <div class="steps-track">
+                    <div class="steps-bar" style="width: ${value / top * 100}%"></div>
+                </div>
+                <span class="steps-value">${value.toLocaleString()}보</span>
+            </div>`;
+    }).join("");
+
+    const best = list.reduce(function (a, b) {
+        return Number(b.steps) > Number(a.steps) ? b : a;
+    });
+
+    // 땀 분수: 평균 500보마다 한 방울 (3~24방울), 많을수록 높이 솟음
+    const avg = average(list.map(function (r) { return Number(r.steps); }));
+    const count = Math.min(24, Math.max(3, Math.round(avg / 500)));
+    const drops = Array.from({ length: count }, function (_, i) {
+        const side = i % 2 ? 1 : -1;
+        const x = side * (14 + (i * 17) % 40);
+        const h = 20 + Math.min(count, 20) * 1.5 + (i * 7) % 18;
+        return `<i class="sweat" style="--x:${x}px; --h:${h}px; animation-delay:-${(i * 1.4 / count).toFixed(2)}s"></i>`;
+    }).join("");
+
+    el.innerHTML = `
+        <div class="fountain" aria-hidden="true">${drops}<span class="walker">🥵</span></div>
+        <div class="steps-avg">하루 평균<strong>${avg.toLocaleString()}보</strong></div>
+        ${rows}
+        <div class="steps-best">🏆 ${parseDate(best.date).getDate()}일<br>${Number(best.steps).toLocaleString()}보</div>`;
+}
+
+
+// ==========================================
 // 이전 달
 // ==========================================
 
@@ -1076,6 +1150,7 @@ if (prevBtn) {
         "click",
         function () {
 
+            currentDate.setDate(1);
             currentDate.setMonth(
                 currentDate.getMonth() - 1
             );
@@ -1102,6 +1177,7 @@ if (nextBtn) {
         "click",
         function () {
 
+            currentDate.setDate(1);
             currentDate.setMonth(
                 currentDate.getMonth() + 1
             );
