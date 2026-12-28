@@ -57,8 +57,8 @@ function parseDate(dateStr) {
 async function loadRecords() {
     try {
         const snapshot = await getDocs(
-    collection(db, "records")
-);
+            collection(db, "records")
+        );
 
         records = [];
 
@@ -931,7 +931,7 @@ function drawReport() {
 
 
     // ==========================================
-    // 점심 TOP 1
+    // 점심 TOP 3
     // ==========================================
 
     const lunchMap = {};
@@ -992,38 +992,28 @@ function drawReport() {
 
         if (maxCount > 0) {
 
-            const topLunches = [];
+            // 횟수가 많은 순서로 3위까지 (같은 횟수는 같은 순위)
+            const counts = [...new Set(Object.values(lunchMap))]
+                .sort(function (a, b) { return b - a; })
+                .slice(0, 3);
 
+            topLunchEl.innerText = counts.map(function (count, i) {
 
-            for (const lunch in lunchMap) {
+                const names = Object.keys(lunchMap).filter(function (name) {
+                    return lunchMap[name] === count;
+                });
 
-                if (
-                    lunchMap[lunch] === maxCount
-                ) {
-                    topLunches.push(
-                        lunch
-                    );
-                }
-            }
+                const more = names.length > 3
+                    ? " 외 " + (names.length - 3) + "개"
+                    : "";
 
+                return ["🥇", "🥈", "🥉"][i] + " " +
+                    names.slice(0, 3).join(" · ") + more +
+                    " (" + count + "회)";
 
-            // 공동 1위
-            if (topLunches.length > 1) {
+            }).join("\n");
 
-                topLunchEl.innerText =
-                    topLunches.join(" · ") +
-                    " · 각 " +
-                    maxCount +
-                    "회";
-
-            } else {
-
-                topLunchEl.innerText =
-                    topLunches[0] +
-                    " · " +
-                    maxCount +
-                    "회";
-            }
+            topLunchEl.style.lineHeight = "2";
 
 
             topLunchEl.classList.add(
