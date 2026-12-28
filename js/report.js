@@ -997,7 +997,10 @@ function drawReport() {
                 .sort(function (a, b) { return b - a; })
                 .slice(0, 3);
 
-            topLunchEl.innerText = counts.map(function (count, i) {
+            topLunchEl.innerText = "";
+            topLunchEl.classList.remove("top-lunch-box");
+
+            counts.forEach(function (count, i) {
 
                 const names = Object.keys(lunchMap).filter(function (name) {
                     return lunchMap[name] === count;
@@ -1007,18 +1010,22 @@ function drawReport() {
                     ? " 외 " + (names.length - 3) + "개"
                     : "";
 
-                return ["🥇", "🥈", "🥉"][i] + " " +
-                    names.slice(0, 3).join(" · ") + more +
-                    " (" + count + "회)";
+                const row = document.createElement("div");
+                row.className = "lunch-rank";
 
-            }).join("\n");
+                [
+                    ["lunch-medal", ["🥇", "🥈", "🥉"][i]],
+                    ["lunch-name", names.slice(0, 3).join(" · ") + more],
+                    ["lunch-count", count + "회"]
+                ].forEach(function (part) {
+                    const span = document.createElement("span");
+                    span.className = part[0];
+                    span.textContent = part[1];
+                    row.appendChild(span);
+                });
 
-            topLunchEl.style.lineHeight = "2";
-
-
-            topLunchEl.classList.add(
-                "top-lunch-box"
-            );
+                topLunchEl.appendChild(row);
+            });
 
 
             if (lunchSection) {
