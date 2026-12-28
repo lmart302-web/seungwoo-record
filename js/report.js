@@ -958,6 +958,27 @@ function drawReport() {
     });
 
 
+    // 띄어쓰기·표기가 달라도 같은 메뉴로 합치기
+    // 새로 묶고 싶은 표기는 [다르게 쓴 말, 대표 말] 형태로 추가
+    const aliases = [["돈까스", "돈가스"], ["자장", "짜장"], ["찌게", "찌개"]];
+    const groups = {};
+
+    Object.keys(lunchMap).forEach(function (name) {
+        let key = name.replace(/\s+/g, "");
+        aliases.forEach(function (pair) {
+            key = key.split(pair[0]).join(pair[1]);
+        });
+        (groups[key] = groups[key] || []).push([name, lunchMap[name]]);
+        delete lunchMap[name];
+    });
+
+    // 화면에는 가장 자주 쓴 표기로 보여주기
+    Object.values(groups).forEach(function (list) {
+        list.sort(function (x, y) { return y[1] - x[1]; });
+        lunchMap[list[0][0]] = list.reduce(function (sum, x) { return sum + x[1]; }, 0);
+    });
+
+
     // 가장 많이 먹은 횟수
     let maxCount = 0;
 
