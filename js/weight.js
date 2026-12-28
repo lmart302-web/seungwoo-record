@@ -318,7 +318,7 @@ function drawWeight() {
         </span>
       `;
 
-      elements.weightList.appendChild(li);
+      elements.weightList.prepend(li);
     }
   });
 
@@ -572,7 +572,7 @@ function drawAllWeight() {
 
   let listYearTracker = null;
 
-  monthlyRecords.forEach((item) => {
+  [...monthlyRecords].reverse().forEach((item) => {
     if (item.average === null) return;
 
     if (elements.allWeightList) {
