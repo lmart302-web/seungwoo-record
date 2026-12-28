@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="./css/style.css">
 
     <style>
-        .body-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+        .body-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         #stepsSummary { border-left: 1px dashed #ddd; padding: 16px 0 16px 10px; text-align: center; }
         .steps-avg strong { display: block; font-size: 1.4rem; color: #2f6f4e; }
         .steps-avg, .steps-best { font-size: 0.8rem; color: #6c757d; }
@@ -40,6 +40,13 @@
         .body-split .vertical-weight-spectrum, .body-split .vertical-spectrum-area { flex: 1; }
         .body-split .vertical-spectrum-area { height: auto; min-height: 270px; }
         #stepsSummary { padding-top: 6px; padding-bottom: 0; }
+        /* 반반 배치 */
+        .split-title { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; text-align: center; }
+        .body-split .spectrum-amplitude { left: calc(50% - 72px); width: 36px; }
+        .body-split .amplitude-label { width: 36px; top: 78%; }
+        .body-split .journey-label { left: 9px; }
+        .body-split .journey-label span { margin-left: 2px; }
+        .body-split .journey-diff { left: calc(50% + 12px); }
     </style>
 
 </head>
@@ -80,7 +87,7 @@
 
         <div class="report-title">
 
-            <h2>⚖️ 체중 · 👟 걸음</h2>
+            <h2 class="split-title"><span>⚖️ 체중</span><span>👟 걸음</span></h2>
 
         </div>
 
